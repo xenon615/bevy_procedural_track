@@ -26,20 +26,22 @@ fn main () {
 fn startup(
     mut cmd: Commands
 ) {
+
     cmd.spawn_scene(bsn! {
-        DirectionalLight{
+        DirectionalLight {
             illuminance: 18e2,
             color: Color::WHITE,
             shadow_maps_enabled: true
         }
-        template_value(Transform::from_xyz(1.0, 2.0, 1.0).looking_at(Vec3::ZERO, Vec3::Y))
+        Transform::from_xyz(1.0, 2.0, 1.0).looking_at(Vec3::ZERO, Vec3::Y)
     });
+
 
     cmd.spawn_scene(bsn!{
         Camera3d::default()
         Camera::default()
         FreeCamera::default()
-        template_value(Transform::from_xyz(30., 2., -2.).looking_at(Vec3::ZERO , Vec3::Y))
+        Transform::from_xyz(30., 2., -2.).looking_at(Vec3::ZERO , Vec3::Y)
         AmbientLight {brightness: 100.,}
     });
 
@@ -48,7 +50,7 @@ fn startup(
        Mesh3d(asset_value(Sphere::new(1.)))
        MeshMaterial3d<StandardMaterial>(asset_value(Color::from(css::LIGHT_GOLDENROD_YELLOW)))
        Collider::sphere(1.)
-       template_value(RigidBody::Dynamic)
+       RigidBody::Dynamic
     });
 
 
@@ -67,8 +69,8 @@ fn startup(
     cmd.spawn_scene(bsn!{
         Mesh3d(asset_value(mesh))
         MeshMaterial3d<StandardMaterial>(asset_value(Color::from(css::ROYAL_BLUE)))
-        template_value(ColliderConstructor::TrimeshFromMeshWithConfig(TrimeshFlags::FIX_INTERNAL_EDGES))
-        template_value(RigidBody::Static)
-        template_value(Restitution::new(0.5).with_combine_rule(CoefficientCombine::Max))
+        ColliderConstructor::TrimeshFromMeshWithConfig(TrimeshFlags::FIX_INTERNAL_EDGES)
+        RigidBody::Static
+        Restitution::new(0.5).with_combine_rule(CoefficientCombine::Max)
     });
 }
