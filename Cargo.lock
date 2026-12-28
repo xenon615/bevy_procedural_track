@@ -1545,10 +1545,11 @@ checksum = "845b9f43ea7e4be1a19b93673325d47c091df8e3a57a2cd30dd003d0972796be"
 
 [[package]]
 name = "bevy_random_loop"
-version = "0.1.0"
-source = "git+https://github.com/xenon615/bevy_random_loop.git#e96b527e1879b8f1866b9c6119979044dc7f47de"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "20c55cebebed127955aab2e747b33cd19830d92d780dd46fecfef9cc6d4717f4"
 dependencies = [
- "bevy",
+ "bevy_math",
  "fastrand",
 ]
 
